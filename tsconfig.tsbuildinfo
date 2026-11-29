@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/supabaseclient.ts","./src/vite-env.d.ts","./src/components/auth.tsx","./src/components/explorepets.tsx","./src/components/ownerprofile.tsx","./src/components/ownersettings.tsx","./src/components/petprofile.tsx","./src/components/petsettings.tsx","./src/components/taskmanager.tsx"],"version":"5.9.3"}
