@@ -14,8 +14,60 @@ type ExplorePet = {
   breed: string;
 };
 
-export function ExplorePets() {
+type ExplorePetsProps = {
+  onOpenChat?: (chatId: string) => void;
+  onMatchChanged?: () => void;
+};
+
+type CardMatchState = {
+  status: "idle" | "sending" | "pending" | "matched";
+  chatId?: string | null;
+};
+
+export function ExplorePets({
+  onOpenChat,
+  onMatchChanged,
+}: ExplorePetsProps = {}) {
   const [pets, setPets] = useState<ExplorePet[]>([]);
+  const [cardStates, setCardStates] = useState<Record<string, CardMatchState>>(
+    {}
+  );
+
+  async function handleQuickLike(targetPetId: string) {
+    setCardStates((prev) => ({
+      ...prev,
+      [targetPetId]: { status: "sending" },
+    }));
+    setErrorMessage("");
+
+    const { data, error } = await supabase.rpc("like_pet", {
+      p_target_pet_id: targetPetId,
+    });
+
+    if (error) {
+      setErrorMessage(error.message);
+      setCardStates((prev) => ({
+        ...prev,
+        [targetPetId]: { status: "idle" },
+      }));
+      return;
+    }
+
+    const row = Array.isArray(data) ? data[0] : data;
+    const isMatched =
+      row?.result_status === "matched" ||
+      row?.result_status === "already_matched";
+
+    setCardStates((prev) => ({
+      ...prev,
+      [targetPetId]: {
+        status: isMatched ? "matched" : "pending",
+        chatId: row?.chat_id ?? null,
+      },
+    }));
+
+    onMatchChanged?.();
+  }
 
   // 三個篩選條件
   const [gender, setGender] = useState("");
@@ -189,6 +241,40 @@ export function ExplorePets() {
                     自我介紹：
                     {pet.profile || "尚未填寫"}
                   </p>
+
+                  <div className="pet-card-footer">
+                    {cardStates[pet.pet_id]?.status === "matched" ? (
+                      <button
+                        type="button"
+                        className="primary-btn full-width"
+                        onClick={() => {
+                          const cid = cardStates[pet.pet_id]?.chatId;
+                          if (cid && onOpenChat) onOpenChat(cid);
+                        }}
+                      >
+                        🎉 已配對成功！進入聊天室
+                      </button>
+                    ) : cardStates[pet.pet_id]?.status === "pending" ? (
+                      <button
+                        type="button"
+                        className="secondary-btn full-width"
+                        disabled
+                      >
+                        ⏳ 已送出喜歡（等待回應）
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="like-card-btn full-width"
+                        disabled={cardStates[pet.pet_id]?.status === "sending"}
+                        onClick={() => handleQuickLike(pet.pet_id)}
+                      >
+                        {cardStates[pet.pet_id]?.status === "sending"
+                          ? "送出中..."
+                          : "❤️ 送出喜歡配對"}
+                      </button>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
