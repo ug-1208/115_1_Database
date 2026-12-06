@@ -1,15 +1,24 @@
-
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
 import { supabase } from "../supabaseClient";
+import { Row } from "./SettingsRow";
+import "./Onboarding.css";
+import "./PetSettings.css";
 
-type OwnerSettingsProps = {
-  onBack: () => void;
-};
+const REGIONS = [
+  "台北市",
+  "新北市",
+  "桃園市",
+  "台中市",
+  "台南市",
+  "高雄市",
+];
 
-export function OwnerSettings({ onBack }: OwnerSettingsProps) {
+type Field = "birthDay" | "region" | null;
+
+export function OwnerSettings() {
   const [birthDay, setBirthDay] = useState("");
   const [region, setRegion] = useState("");
+  const [editing, setEditing] = useState<Field>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -56,8 +65,11 @@ export function OwnerSettings({ onBack }: OwnerSettingsProps) {
     };
   }, []);
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function toggle(field: Exclude<Field, null>) {
+    setEditing(editing === field ? null : field);
+  }
+
+  async function handleSave() {
     setMessage("");
     setErrorMessage("");
 
@@ -92,12 +104,11 @@ export function OwnerSettings({ onBack }: OwnerSettingsProps) {
         throw new Error("沒有更新到資料，請確認帳號權限");
       }
 
-      setMessage("飼主資料修改成功！");
+      setEditing(null);
+      setMessage("飼主資料已儲存！");
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "修改失敗"
+        error instanceof Error ? error.message : "儲存失敗"
       );
     } finally {
       setSaving(false);
@@ -105,56 +116,78 @@ export function OwnerSettings({ onBack }: OwnerSettingsProps) {
   }
 
   return (
-    <main>
-      <h2>編輯飼主個人資料</h2>
-
+    <div>
       {loading ? (
-        <p>正在載入個人資料...</p>
+        <p className="ps-note">正在載入個人資料...</p>
       ) : (
-        <form onSubmit={handleSubmit}>
-          <div>
-            <label htmlFor="editBirthDay">出生日期</label>
-            <input
-              id="editBirthDay"
-              type="date"
-              value={birthDay}
-              onChange={(e) => setBirthDay(e.target.value)}
-              required
-            />
-          </div>
+        <>
+          <section className="ps-card">
+            <div className="ps-top">
+              <div className="ps-avatar">👤</div>
+              <span className="ps-name">飼主</span>
+            </div>
 
-          <div>
-            <label htmlFor="editRegion">居住地區</label>
-            <select
-              id="editRegion"
-              value={region}
-              onChange={(e) => setRegion(e.target.value)}
-              required
+            <Row
+              label="生日"
+              value={birthDay || "未填寫"}
+              editing={editing === "birthDay"}
+              onToggle={() => toggle("birthDay")}
             >
-              <option value="">請選擇地區</option>
-              <option value="台北市">台北市</option>
-              <option value="新北市">新北市</option>
-              <option value="桃園市">桃園市</option>
-              <option value="台中市">台中市</option>
-              <option value="台南市">台南市</option>
-              <option value="高雄市">高雄市</option>
-            </select>
+              <input
+                className="ob-input"
+                type="date"
+                value={birthDay}
+                max={new Date().toLocaleDateString("en-CA")}
+                onChange={(e) => setBirthDay(e.target.value)}
+              />
+            </Row>
+
+            <Row
+              label="常住地"
+              value={region || "未選擇"}
+              editing={editing === "region"}
+              onToggle={() => toggle("region")}
+            >
+              <div className="ob-chips">
+                {REGIONS.map((r) => (
+                  <button
+                    type="button"
+                    key={r}
+                    className={`ob-chip ${region === r ? "active" : ""}`}
+                    onClick={() => setRegion(r)}
+                  >
+                    {r}
+                  </button>
+                ))}
+              </div>
+            </Row>
+          </section>
+
+          {message && <p className="ps-ok">{message}</p>}
+          {errorMessage && <p className="ob-error">{errorMessage}</p>}
+
+          <div className="ps-actions">
+            <button
+              type="button"
+              className="ps-save"
+              disabled={saving}
+              onClick={handleSave}
+            >
+              {saving ? "儲存中..." : "儲存"}
+            </button>
           </div>
 
-          <button type="submit" disabled={saving}>
-            {saving ? "儲存中..." : "儲存修改"}
-          </button>
-        </form>
+          <div className="ps-actions">
+            <button
+              type="button"
+              className="ps-logout"
+              onClick={() => supabase.auth.signOut()}
+            >
+              登出
+            </button>
+          </div>
+        </>
       )}
-
-      {message && <p style={{ color: "green" }}>{message}</p>}
-      {errorMessage && (
-        <p style={{ color: "red" }}>{errorMessage}</p>
-      )}
-
-      <button type="button" onClick={onBack}>
-        返回探索頁
-      </button>
-    </main>
+    </div>
   );
 }

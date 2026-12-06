@@ -1,0 +1,322 @@
+:root {
+  --ob-dark: #354244;
+  --ob-teal: #d98650;
+  --ob-green: #8fae9a;
+  --ob-gray: #a9aeaa;
+  --ob-bg: #faf7f2;
+  --ob-gradient: linear-gradient(90deg, #d98650 0%, #ebb088 100%);
+}
+
+.ob-screen {
+  position: relative;
+  max-width: 480px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 0 4px 8px;
+  display: flex;
+  flex-direction: column;
+  background: var(--ob-bg);
+  color: var(--ob-dark);
+}
+
+.ob-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: #fff;
+}
+
+.ob-progress-bar {
+  height: 100%;
+  background: var(--ob-gradient);
+  transition: width 0.3s ease;
+}
+
+.ob-topbar {
+  height: 64px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.ob-back {
+  border: none;
+  background: none;
+  color: var(--ob-teal);
+  font-size: 2.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 8px 6px 0;
+}
+
+.ob-logout-link {
+  margin-left: auto;
+  border: none;
+  background: none;
+  color: var(--ob-gray);
+  cursor: pointer;
+}
+
+.ob-phase {
+  font-size: 0.85rem;
+  color: var(--ob-gray);
+  letter-spacing: 0.05em;
+}
+
+.ob-body {
+  flex: 1;
+}
+
+.ob-title {
+  font-weight: 900;
+  font-size: 2rem;
+  margin: 8px 0 20px;
+  color: var(--ob-dark);
+}
+
+.ob-label {
+  display: block;
+  margin: 20px 0 6px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ob-dark);
+}
+
+.ob-required {
+  color: #c9806a;
+  margin-left: 2px;
+}
+
+.ob-hint {
+  margin: 0 0 14px;
+  color: var(--ob-gray);
+  font-size: 1rem;
+}
+
+.ob-input,
+.ob-textarea {
+  width: 100%;
+  padding: 12px 4px;
+  border: none;
+  border-bottom: 2px solid #cfd1cc;
+  background: transparent;
+  font-size: 1.1rem;
+  font-family: inherit;
+  color: #111;
+  outline: none;
+}
+
+.ob-input:focus,
+.ob-textarea:focus {
+  border-bottom-color: var(--ob-teal);
+}
+
+.ob-textarea {
+  resize: none;
+}
+
+.ob-bio-wrap {
+  position: relative;
+}
+
+.ob-counter {
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--ob-gray);
+}
+
+.ob-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ob-chip {
+  padding: 10px 18px;
+  border: 2px solid var(--ob-teal);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ob-dark);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ob-chip.active {
+  background: var(--ob-teal);
+  color: #fff;
+}
+
+.ob-choice-row {
+  display: flex;
+  gap: 14px;
+}
+
+.ob-choice {
+  flex: 1;
+  padding: 28px 12px;
+  border: 2px solid var(--ob-teal);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ob-dark);
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ob-choice.small {
+  padding: 14px 12px;
+  border-radius: 14px;
+  font-size: 1rem;
+}
+
+.ob-choice.active {
+  background: var(--ob-teal);
+  color: #fff;
+}
+
+.ob-choice-emoji {
+  font-size: 3rem;
+}
+
+.ob-photos {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 0 4px;
+}
+
+.ob-photo {
+  position: relative;
+  flex: 0 0 auto;
+  width: 120px;
+  height: 120px;
+  border: 3px solid var(--ob-teal);
+  border-radius: 18px;
+  overflow: visible;
+}
+
+.ob-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  display: block;
+}
+
+.ob-photo-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: var(--ob-teal);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ob-photo-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ob-teal);
+  font-size: 2.4rem;
+  cursor: pointer;
+  background: #fff;
+}
+
+.ob-error {
+  margin: 12px 0 0;
+  color: #c4695c;
+  text-align: center;
+}
+
+.ob-next {
+  margin-top: 16px;
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--ob-gradient);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ob-next:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* 登入／註冊畫面 */
+.ob-auth-sub {
+  margin: 24px 0 24px;
+  color: var(--ob-gray);
+}
+
+.ob-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ob-auth-switch {
+  margin-top: 16px;
+  border: none;
+  background: none;
+  color: var(--ob-teal);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ob-auth-msg {
+  margin: 12px 0 0;
+  color: var(--ob-dark);
+}
+
+.ob-logout {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  border: none;
+  background: none;
+  color: var(--ob-gray);
+  cursor: pointer;
+}
+
+/* 首頁大標：粗體橘 + 深灰 */
+.ob-hero {
+  margin: 28px 0 4px;
+  font-size: 3.4rem;
+  line-height: 1.1;
+  font-weight: 900;
+  color: var(--ob-dark);
+}
+
+.ob-hero span {
+  color: var(--ob-teal);
+}
+
+.ob-brand {
+  margin-top: 32px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ob-dark);
+}
+
+.ob-brand::before {
+  content: "✖ ";
+  color: var(--ob-teal);
+}

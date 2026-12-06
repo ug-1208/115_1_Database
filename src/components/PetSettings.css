@@ -1,0 +1,153 @@
+.ps-screen {
+  margin-top: 16px;
+  padding-bottom: 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ob-bg);
+  color: var(--ob-dark);
+}
+
+.ps-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  background: var(--ob-gradient);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.ps-back {
+  position: absolute;
+  left: 12px;
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ps-card {
+  margin: 14px 14px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.ps-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+}
+
+.ps-avatar {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ob-gradient);
+  font-size: 1.9rem;
+}
+
+.ps-name {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--ob-teal);
+}
+
+.ps-name-input {
+  flex: 1;
+  padding: 4px;
+}
+
+.ps-pencil {
+  border: none;
+  background: none;
+  color: var(--ob-teal);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.ps-row {
+  padding: 8px 0;
+  border-top: 1px solid #ece8e1;
+}
+
+.ps-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ps-row-label {
+  font-size: 0.9rem;
+  color: var(--ob-dark);
+}
+
+.ps-row-value {
+  font-weight: 700;
+  color: var(--ob-teal);
+}
+
+.ps-row-editor {
+  padding: 10px 0 4px;
+}
+
+.ps-bio {
+  margin-top: 6px;
+  color: var(--ob-teal);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.ps-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 20px 14px 0;
+}
+
+.ps-save,
+.ps-logout {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ps-logout {
+  background: transparent;
+  border: 2px solid #c4695c;
+  color: #c4695c;
+}
+
+.ps-save {
+  background: var(--ob-gradient);
+}
+
+.ps-save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ps-ok {
+  margin: 12px 0 0;
+  text-align: center;
+  color: #6b9a80;
+}
+
+.ps-note {
+  padding: 24px;
+  text-align: center;
+}

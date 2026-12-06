@@ -1,5 +1,4 @@
-import { PetSettings } from "./components/PetSettings";
-import { OwnerSettings } from "./components/OwnerSettings";
+import { AccountPage } from "./components/AccountPage";
 import { ExplorePets } from "./components/ExplorePets";
 import { PetProfile } from "./components/PetProfile";
 import { OwnerProfile } from "./components/OwnerProfile";
@@ -12,8 +11,7 @@ type Page =
   | "owner"
   | "pet"
   | "explore"
-  | "owner-edit"
-  | "pet-edit";
+  | "account";
 
 function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -111,12 +109,6 @@ function App() {
         <Auth />
       ) : (
         <>
-          <p>目前登入：{session.user.email}</p>
-
-          <button onClick={() => supabase.auth.signOut()}>
-            登出
-          </button>
-
           {loading ? (
             <p>正在檢查個人資料...</p>
           ) : errorMessage ? (
@@ -129,21 +121,20 @@ function App() {
             <PetProfile onCreated={() => setPage("explore")} />
           ) : page === "explore" ? (
             <>
-              <button onClick={() => setPage("owner-edit")}>
-                編輯飼主資料
-              </button>
-
-              <button onClick={() => setPage("pet-edit")}>
-                編輯寵物資料
+              <button
+                className="account-icon-btn"
+                aria-label="帳號資料"
+                title="帳號資料"
+                onClick={() => setPage("account")}
+              >
+                👤
               </button>
 
               <ExplorePets />
             </>
-          ) : page === "owner-edit" ? (
-            <OwnerSettings onBack={() => setPage("explore")} />
-          ) : page === "pet-edit" ? (
-            <PetSettings onBack={() => setPage("explore")} />
-          ): null}
+          ) : page === "account" ? (
+            <AccountPage onBack={() => setPage("explore")} />
+          ) : null}
           
         </>
       )}

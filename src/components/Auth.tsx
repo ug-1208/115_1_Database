@@ -1,5 +1,6 @@
 import { useState, FormEvent, ChangeEvent } from "react";
 import { supabase } from "../supabaseClient";
+import "./Onboarding.css";
 
 export const Auth = () => {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -39,10 +40,17 @@ export const Auth = () => {
   };
 
   return (
-    <div>
-      <h2>{isSignUp ? "Sign Up" : "Sign In"}</h2>
-      <form onSubmit={handleSubmit} className="auth-form">
+    <div className="ob-screen">
+      <h2 className="ob-hero">
+        <span>寵物</span>交友
+      </h2>
+      <p className="ob-auth-sub">
+        以寵物為主的交友 APP・
+        {isSignUp ? "建立帳號，幫毛孩找朋友" : "歡迎回來！"}
+      </p>
+      <form onSubmit={handleSubmit} className="ob-auth-form">
         <input
+          className="ob-input"
           type="email"
           placeholder="Email"
           value={email}
@@ -51,6 +59,7 @@ export const Auth = () => {
           }
         />
         <input
+          className="ob-input"
           type="password"
           placeholder="Password"
           value={password}
@@ -58,17 +67,20 @@ export const Auth = () => {
             setPassword(e.target.value)
           }
         />
-        <button type="submit">{isSignUp ? "Sign Up" : "Sign In"}</button>
+        <button type="submit" className="ob-next">
+          {isSignUp ? "Sign Up" : "Sign In"}
+        </button>
       </form>
-      {message && <p className="auth-message">{message}</p>}
+      {message && <p className="ob-auth-msg">{message}</p>}
       <button
-        className="auth-toggle"
+        type="button"
+        className="ob-auth-switch"
         onClick={() => {
           setIsSignUp(!isSignUp);
           setMessage("");
         }}
       >
-        {isSignUp ? "Switch to Sign In" : "Switch to Sign Up"}
+        {isSignUp ? "已有帳號？登入" : "還沒有帳號？註冊"}
       </button>
     </div>
   );

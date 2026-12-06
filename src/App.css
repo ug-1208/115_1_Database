@@ -45,7 +45,7 @@ h1 {
   padding: 8px 14px;
   border: none;
   border-radius: 6px;
-  background-color: #3ecf8e;
+  background-color: #d98650;
   color: white;
   cursor: pointer;
   font-size: 0.9rem;
@@ -114,7 +114,7 @@ h1 {
   padding: 8px 14px;
   border: none;
   border-radius: 6px;
-  background-color: #3ecf8e;
+  background-color: #d98650;
   color: white;
   cursor: pointer;
   font-size: 0.9rem;
@@ -165,4 +165,15 @@ h1 {
 
 .pet-card p {
   margin: 8px 0;
+}
+.account-icon-btn {
+  width: 40px;
+  height: 40px;
+  margin-left: 8px;
+  border: 2px solid #d98650;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
 }
