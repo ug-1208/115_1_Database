@@ -1,7 +1,7 @@
 .ac-tabs {
   display: flex;
   gap: 8px;
-  margin: 12px 14px 0;
+  margin: 0;
 }
 
 .ac-tab {

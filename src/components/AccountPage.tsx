@@ -5,29 +5,25 @@ import "./Onboarding.css";
 import "./PetSettings.css";
 import "./AccountPage.css";
 
+// App 仍會傳入 onBack；導覽列已能切換頁面，這裡不需要返回鍵
 type AccountPageProps = {
-  onBack: () => void;
+  onBack?: () => void;
 };
 
 type Tab = "pet" | "owner";
 
-// 帳號資料：標題列共用，寵物資料與飼主資料用分頁切換，版面一致
-export function AccountPage({ onBack }: AccountPageProps) {
+// 帳號資料：標題樣式與其他頁面一致，寵物資料與飼主資料用分頁切換
+export function AccountPage(_props: AccountPageProps) {
   const [tab, setTab] = useState<Tab>("pet");
 
   return (
-    <main className="ps-screen">
-      <header className="ps-header">
-        <button
-          type="button"
-          className="ps-back"
-          aria-label="返回"
-          onClick={onBack}
-        >
-          ‹
-        </button>
-        <span>帳號資料</span>
-      </header>
+    <section className="ps-screen">
+      <div className="section-header-row">
+        <div>
+          <h2>⚙️ 帳號資料</h2>
+          <p className="subtitle">管理毛孩與飼主的個人資料</p>
+        </div>
+      </div>
 
       <div className="ac-tabs" role="tablist">
         <button
@@ -51,6 +47,6 @@ export function AccountPage({ onBack }: AccountPageProps) {
       </div>
 
       {tab === "pet" ? <PetSettings /> : <OwnerSettings />}
-    </main>
+    </section>
   );
 }

@@ -10,12 +10,11 @@
 .ob-screen {
   position: relative;
   max-width: 480px;
-  min-height: 70vh;
+  min-height: min(70vh, 620px);
   margin: 0 auto;
   padding: 0 4px 8px;
   display: flex;
   flex-direction: column;
-  background: var(--ob-bg);
   color: var(--ob-dark);
 }
 
