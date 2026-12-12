@@ -1,10 +1,10 @@
 :root {
-  --brand-primary: #ff5864;
-  --brand-secondary: #ff8259;
-  --brand-gradient: linear-gradient(135deg, #ff5864 0%, #ff8259 100%);
-  --brand-soft: #fff1f2;
-  --brand-border: #fecdd3;
-  --text-main: #1e293b;
+  --brand-primary: #d98650;
+  --brand-secondary: #ebb088;
+  --brand-gradient: linear-gradient(135deg, #d98650 0%, #ebb088 100%);
+  --brand-soft: #fbf0e4;
+  --brand-border: #f0d6bf;
+  --text-main: #354244;
   --text-muted: #64748b;
   --surface: #ffffff;
   --surface-subtle: #f8fafc;
@@ -23,15 +23,15 @@ body {
     "Noto Sans TC", "Microsoft JhengHei", Roboto, sans-serif;
   background: radial-gradient(
       circle at top left,
-      rgba(255, 88, 100, 0.09),
+      rgba(217, 134, 80, 0.09),
       transparent 45%
     ),
     radial-gradient(
       circle at bottom right,
-      rgba(99, 102, 241, 0.08),
+      rgba(143, 174, 154, 0.08),
       transparent 45%
     ),
-    #f5f7fb;
+    #faf7f2;
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -57,7 +57,7 @@ h1,
 h2,
 h3,
 h4 {
-  color: #0f172a;
+  color: #354244;
   letter-spacing: -0.01em;
 }
 
@@ -101,7 +101,7 @@ hr {
   align-items: center;
   justify-content: center;
   font-size: 1.35rem;
-  box-shadow: 0 6px 14px rgba(255, 88, 100, 0.25);
+  box-shadow: 0 6px 14px rgba(217, 134, 80, 0.25);
   flex-shrink: 0;
 }
 
@@ -132,7 +132,7 @@ hr {
 .my-pet-pill {
   background: var(--brand-soft);
   border: 1px solid var(--brand-border);
-  color: #e11d48;
+  color: #b86a38;
   padding: 5px 12px;
   border-radius: 999px;
   font-weight: 700;
@@ -180,13 +180,13 @@ hr {
 
 .nav-tab:hover {
   background: #eef2f7;
-  color: #0f172a;
+  color: #354244;
 }
 
 .nav-tab.active {
   background: var(--brand-gradient);
   color: #ffffff;
-  box-shadow: 0 5px 14px rgba(255, 88, 100, 0.28);
+  box-shadow: 0 5px 14px rgba(217, 134, 80, 0.28);
 }
 
 .nav-icon {
@@ -238,8 +238,8 @@ hr {
 .auth-promo {
   padding: 28px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
-  border: 1px solid #ffe4e6;
+  background: linear-gradient(135deg, #fbf0e4 0%, #fbf0e4 100%);
+  border: 1px solid #f9e8d8;
 }
 
 .auth-promo-emojis {
@@ -294,7 +294,7 @@ hr {
 .auth-form input:focus {
   outline: none;
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(255, 88, 100, 0.15);
+  box-shadow: 0 0 0 3px rgba(217, 134, 80, 0.15);
 }
 
 .auth-form button {
@@ -306,14 +306,14 @@ hr {
   font-weight: 700;
   cursor: pointer;
   font-size: 0.96rem;
-  box-shadow: 0 4px 12px rgba(255, 88, 100, 0.25);
+  box-shadow: 0 4px 12px rgba(217, 134, 80, 0.25);
 }
 
 .auth-message {
   margin: 12px 0 0;
   padding: 10px 12px;
   border-radius: 9px;
-  background: #fff7ed;
+  background: #fbf0e4;
   color: #9a3412;
   font-size: 0.88rem;
 }
@@ -348,101 +348,6 @@ hr {
   border-radius: 20px;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
 }
-
-.form-page-wrapper h2 {
-  margin-top: 0;
-  margin-bottom: 6px;
-}
-
-.form-page-wrapper h3 {
-  margin: 18px 0 12px;
-  font-size: 1.05rem;
-  color: #334155;
-}
-
-.form-page-wrapper p {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  margin-top: 0;
-}
-
-.form-page-wrapper form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin-top: 14px;
-}
-
-.form-page-wrapper form > div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.form-page-wrapper label {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #334155;
-}
-
-.form-page-wrapper input,
-.form-page-wrapper select,
-.form-page-wrapper textarea {
-  width: 100%;
-  padding: 10px 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  font-family: inherit;
-  background: #ffffff;
-  color: var(--text-main);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.form-page-wrapper input:focus,
-.form-page-wrapper select:focus,
-.form-page-wrapper textarea:focus {
-  outline: none;
-  border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(255, 88, 100, 0.14);
-}
-
-.form-page-wrapper button[type="submit"] {
-  margin-top: 4px;
-  padding: 11px 18px;
-  border: none;
-  border-radius: 11px;
-  background: var(--brand-gradient);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.95rem;
-  cursor: pointer;
-  box-shadow: 0 5px 14px rgba(255, 88, 100, 0.24);
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-
-.form-page-wrapper button[type="submit"]:hover:not(:disabled) {
-  opacity: 0.93;
-  transform: translateY(-1px);
-}
-
-.form-page-wrapper button[type="button"] {
-  margin-top: 16px;
-  width: 100%;
-  padding: 10px 16px;
-  border: 1px solid var(--border-light);
-  border-radius: 11px;
-  background: var(--surface-subtle);
-  color: #475569;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.form-page-wrapper button[type="button"]:hover {
-  background: #eef2f7;
-}
-
 /* =========================================================================
    Explore Page Wrapper (Beautifies Member B's ExplorePets.tsx)
    ========================================================================= */
@@ -534,7 +439,7 @@ hr {
 .pet-card h3 {
   margin: 0 0 10px;
   font-size: 1.2rem;
-  color: #0f172a;
+  color: #354244;
 }
 
 .pet-card p {
@@ -554,7 +459,7 @@ hr {
   border: 1px solid var(--brand-border);
   border-radius: 11px;
   background: var(--brand-soft);
-  color: #e11d48;
+  color: #b86a38;
   font-weight: 700;
   font-size: 0.9rem;
   cursor: pointer;
@@ -579,7 +484,7 @@ hr {
   font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(255, 88, 100, 0.22);
+  box-shadow: 0 4px 12px rgba(217, 134, 80, 0.22);
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
@@ -613,16 +518,16 @@ hr {
 .secondary-btn.has-active {
   border-color: var(--brand-border);
   background: var(--brand-soft);
-  color: #e11d48;
+  color: #b86a38;
 }
 
 .secondary-btn.danger-outline {
   color: #dc2626;
-  border-color: #fecaca;
+  border-color: #f0d6bf;
 }
 
 .secondary-btn.danger-outline:hover:not(:disabled) {
-  background: #fef2f2;
+  background: #fbf0e4;
 }
 
 .ghost-btn {
@@ -674,8 +579,8 @@ hr {
   padding: 11px 16px;
   margin-bottom: 14px;
   border-radius: 12px;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  background: #fbf0e4;
+  border: 1px solid #f0d6bf;
   color: #b91c1c;
   font-size: 0.9rem;
 }
@@ -798,8 +703,8 @@ hr {
 
 .like-stamp {
   left: 20px;
-  color: #e11d48;
-  border: 3px solid #e11d48;
+  color: #b86a38;
+  border: 3px solid #b86a38;
   transform: rotate(-12deg);
 }
 
@@ -818,11 +723,11 @@ hr {
 }
 
 .swipe-card-hero.hero-dog {
-  background: linear-gradient(135deg, #ff6b8b 0%, #ff8e53 100%);
+  background: linear-gradient(135deg, #e0a070 0%, #ebb088 100%);
 }
 
 .swipe-card-hero.hero-cat {
-  background: linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #ec4899 100%);
+  background: linear-gradient(135deg, #8fae9a 0%, #5f7f78 100%);
 }
 
 .hero-top-badges {
@@ -921,13 +826,13 @@ hr {
 }
 
 .pet-tag.tag-female {
-  background: #fdf2f8;
+  background: #faf3ea;
   color: #be185d;
 }
 
 .pet-bio-box {
-  background: #fffafa;
-  border: 1px solid #ffe4e6;
+  background: #fffaf5;
+  border: 1px solid #f9e8d8;
   border-radius: 14px;
   padding: 13px 15px;
   min-height: 82px;
@@ -936,7 +841,7 @@ hr {
 .pet-bio-box h4 {
   margin: 0 0 6px;
   font-size: 0.8rem;
-  color: #e11d48;
+  color: #b86a38;
   text-transform: uppercase;
 }
 
@@ -994,7 +899,7 @@ hr {
   background: var(--brand-gradient);
   border: none;
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(255, 88, 100, 0.34);
+  box-shadow: 0 8px 20px rgba(217, 134, 80, 0.34);
 }
 
 .swipe-empty-card,
@@ -1100,8 +1005,8 @@ hr {
 
 .sub-tab.active {
   background: var(--brand-soft);
-  border-color: #fda4af;
-  color: #e11d48;
+  border-color: #e8b996;
+  color: #b86a38;
 }
 
 .match-list {
@@ -1267,11 +1172,11 @@ hr {
 }
 
 .bg-dog {
-  background: #ffe4e6;
+  background: #f9e8d8;
 }
 
 .bg-cat {
-  background: #ede9fe;
+  background: #e6ede8;
 }
 
 .chat-room-info {
@@ -1288,7 +1193,7 @@ hr {
 
 .chat-room-top strong {
   font-size: 0.96rem;
-  color: #0f172a;
+  color: #354244;
 }
 
 .chat-time {
@@ -1393,19 +1298,19 @@ hr {
   background: var(--brand-gradient);
   color: #ffffff;
   border-bottom-right-radius: 4px;
-  box-shadow: 0 3px 10px rgba(255, 88, 100, 0.2);
+  box-shadow: 0 3px 10px rgba(217, 134, 80, 0.2);
 }
 
 .message-row.theirs .message-bubble {
   background: #f1f5f9;
-  color: #1e293b;
+  color: #354244;
   border-bottom-left-radius: 4px;
 }
 
 .message-sender {
   font-size: 0.74rem;
   font-weight: 700;
-  color: #e11d48;
+  color: #b86a38;
   margin-bottom: 3px;
 }
 

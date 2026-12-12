@@ -1,5 +1,6 @@
 import { TouchEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../supabaseClient";
+import "./SwipeMatch.css";
 
 type SwipeCandidate = {
   pet_id: string;
@@ -25,6 +26,34 @@ type SwipeMatchProps = {
   onOpenChat: (chatId: string) => void;
   onMatchChanged?: () => void;
 };
+
+// 沒有照片時，用 pet_id 決定一個固定的底色
+const GRADIENTS = [
+  "linear-gradient(135deg, #d98650, #ebb88f)",
+  "linear-gradient(135deg, #354244, #6b7b7c)",
+  "linear-gradient(135deg, #e8a574, #f6dcc3)",
+  "linear-gradient(135deg, #4a5a5c, #d98650)",
+  "linear-gradient(135deg, #8fae9a, #e8efe9)",
+];
+
+function gradientFor(id: string) {
+  let sum = 0;
+  for (const ch of id) sum += ch.charCodeAt(0);
+  return GRADIENTS[sum % GRADIENTS.length];
+}
+
+// 建檔時個性標籤會寫成「個性：A、B」放在 Profile 第一行
+function parseProfile(profile: string | null) {
+  if (!profile) return { traits: [] as string[], bio: "" };
+  const lines = profile.split("\n");
+  if (lines[0].startsWith("個性：")) {
+    return {
+      traits: lines[0].slice(3).split("、").filter(Boolean),
+      bio: lines.slice(1).join("\n").trim(),
+    };
+  }
+  return { traits: [] as string[], bio: profile.trim() };
+}
 
 const REGIONS = ["台北市", "新北市", "桃園市", "台中市", "台南市", "高雄市"];
 
@@ -435,82 +464,64 @@ export function SwipeMatch({
               )}
 
               <div
-                className={`swipe-card-hero ${
-                  currentPet.species === "DOG" ? "hero-dog" : "hero-cat"
-                }`}
+                className="sd-photo"
+                style={{ background: gradientFor(currentPet.pet_id) }}
               >
-                <div className="hero-top-badges">
-                  <span className="hero-species-tag">
-                    {currentPet.species === "DOG" ? "🐶 狗狗玩伴" : "🐱 貓咪玩伴"}
+                <span className="sd-emoji">
+                  {currentPet.species === "DOG" ? "🐕" : "🐈"}
+                </span>
+                {currentPet.has_liked_me && (
+                  <span className="liked-you-pill sd-badge">
+                    💓 對方喜歡了你
                   </span>
-                  {currentPet.has_liked_me && (
-                    <span className="liked-you-pill">💓 對方喜歡了你</span>
-                  )}
-                </div>
-
-                <div className="hero-avatar-ring">
-                  <span className="hero-avatar">
-                    {currentPet.species === "DOG" ? "🐕" : "🐈"}
-                  </span>
-                </div>
-
-                <div className="hero-title-row">
-                  <h3>
-                    {currentPet.name}
-                    <span className="hero-age">
-                      {currentPet.age !== null ? ` · ${currentPet.age} 歲` : ""}
-                    </span>
-                  </h3>
-                  <span className="region-pill">📍 {currentPet.region}</span>
-                </div>
+                )}
+                <span className="sd-photo-name">{currentPet.name}</span>
               </div>
 
-              <div className="swipe-card-body">
-                <div className="pet-tags">
-                  <span className="pet-tag">🐾 {currentPet.breed}</span>
-                  <span
-                    className={`pet-tag ${
-                      currentPet.gender === "M" ? "tag-male" : "tag-female"
-                    }`}
-                  >
-                    {currentPet.gender === "M" ? "♂ 男生" : "♀ 女生"}
-                  </span>
-                  <span className="pet-tag">
-                    {currentPet.desexing ? "✅ 已結紮" : "🌱 未結紮"}
-                  </span>
+              <div className="sd-caption">
+                <h3>
+                  {currentPet.name}
+                  {currentPet.age !== null && (
+                    <span className="sd-age">，{currentPet.age} 歲</span>
+                  )}
+                </h3>
+                <div className="sd-traits">
+                  <span>{currentPet.gender === "M" ? "♂ 男生" : "♀ 女生"}</span>
+                  <span>{currentPet.breed}</span>
+                  <span>{currentPet.desexing ? "已結紮" : "未結紮"}</span>
+                  <span>📍 {currentPet.region}</span>
+                  {parseProfile(currentPet.profile).traits.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
                 </div>
 
-                <div className="pet-bio-box">
-                  <h4>毛孩自我介紹</h4>
-                  <p>
-                    {currentPet.profile ||
-                      "飼主還沒有填寫自介，右滑送出喜歡認識一下吧！"}
-                  </p>
-                </div>
-
-                <p className="deck-counter">
-                  剩餘 {visibleDeck.length} 位候選 · 支援手指左右滑動或鍵盤 ← / →
+                <h4 className="sd-about-title">關於我</h4>
+                <p className="sd-about">
+                  {parseProfile(currentPet.profile).bio ||
+                    "飼主還沒有填寫自介，右滑送出喜歡認識一下吧！"}
                 </p>
               </div>
 
-              <div className="swipe-actions">
+              <div className="sd-actions">
                 <button
                   type="button"
-                  className="swipe-btn pass-btn"
+                  className="sd-btn pass"
                   onClick={handlePass}
                   disabled={actionLoading}
+                  aria-label="略過"
                   title="左滑略過 (←)"
                 >
-                  <span className="btn-icon">✕</span> 略過
+                  ✕
                 </button>
                 <button
                   type="button"
-                  className="swipe-btn like-btn"
+                  className="sd-btn like"
                   onClick={handleLike}
                   disabled={actionLoading}
+                  aria-label="喜歡"
                   title="右滑喜歡 (→)"
                 >
-                  <span className="btn-icon">❤️</span> 喜歡
+                  ♥
                 </button>
               </div>
             </div>

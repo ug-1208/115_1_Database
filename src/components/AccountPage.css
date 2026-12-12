@@ -1,0 +1,21 @@
+.ac-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.ac-tab {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid var(--ob-teal, #d98650);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ob-dark, #354244);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ac-tab.active {
+  background: var(--ob-teal, #d98650);
+  color: #fff;
+}

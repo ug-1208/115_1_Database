@@ -3,9 +3,8 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "./supabaseClient";
 import { Auth } from "./components/Auth";
 import { OwnerProfile } from "./components/OwnerProfile";
-import { OwnerSettings } from "./components/OwnerSettings";
 import { PetProfile } from "./components/PetProfile";
-import { PetSettings } from "./components/PetSettings";
+import { AccountPage } from "./components/AccountPage";
 import { ExplorePets } from "./components/ExplorePets";
 import { SwipeMatch } from "./components/SwipeMatch";
 import { MatchCenter } from "./components/MatchCenter";
@@ -18,8 +17,7 @@ type Page =
   | "explore"
   | "matches"
   | "chats"
-  | "owner-edit"
-  | "pet-edit";
+  | "account";
 
 type MyPetSummary = {
   pet_id: string;
@@ -158,33 +156,12 @@ function App() {
                   {petSummary.name} · {petSummary.region}
                 </span>
               )}
-              <span className="user-email" title={session.user.email}>
-                {session.user.email}
-              </span>
-              <button
-                type="button"
-                className="ghost-btn logout-btn"
-                onClick={() => supabase.auth.signOut()}
-              >
-                登出
-              </button>
             </div>
           )}
         </header>
 
         {!session ? (
-          <div className="auth-stage">
-            <div className="auth-promo">
-              <div className="auth-promo-emojis">🐕 💖 🐈</div>
-              <h2>幫你的毛孩找到最合拍的新朋友</h2>
-              <p>
-                同物種安心配對 · 跨縣市探索玩伴 · 雙方喜歡自動開啟專屬私訊聊天室
-              </p>
-            </div>
-            <div className="auth-card-box">
-              <Auth />
-            </div>
-          </div>
+          <Auth />
         ) : loading ? (
           <div className="swipe-placeholder">
             <div className="spinner-paw">🐾</div>
@@ -263,36 +240,13 @@ function App() {
 
                 <button
                   type="button"
-                  className={`nav-tab ${
-                    page === "owner-edit" || page === "pet-edit" ? "active" : ""
-                  }`}
-                  onClick={() =>
-                    setPage(page === "pet-edit" ? "owner-edit" : "pet-edit")
-                  }
+                  className={`nav-tab ${page === "account" ? "active" : ""}`}
+                  onClick={() => setPage("account")}
                 >
                   <span className="nav-icon">⚙️</span>
                   <span className="nav-label">設定</span>
                 </button>
               </nav>
-            )}
-
-            {(page === "owner-edit" || page === "pet-edit") && (
-              <div className="settings-switcher">
-                <button
-                  type="button"
-                  className={`sub-tab ${page === "pet-edit" ? "active" : ""}`}
-                  onClick={() => setPage("pet-edit")}
-                >
-                  🐾 編輯寵物資料
-                </button>
-                <button
-                  type="button"
-                  className={`sub-tab ${page === "owner-edit" ? "active" : ""}`}
-                  onClick={() => setPage("owner-edit")}
-                >
-                  👤 編輯飼主資料
-                </button>
-              </div>
             )}
 
             {page === "swipe" ? (
@@ -315,24 +269,13 @@ function App() {
               />
             ) : page === "chats" ? (
               <ChatCenter initialChatId={activeChatId} />
-            ) : page === "owner-edit" ? (
-              <div className="form-page-wrapper">
-                <OwnerSettings
-                  onBack={() => {
-                    refreshSummary();
-                    setPage("swipe");
-                  }}
-                />
-              </div>
-            ) : page === "pet-edit" ? (
-              <div className="form-page-wrapper">
-                <PetSettings
-                  onBack={() => {
-                    refreshSummary();
-                    setPage("swipe");
-                  }}
-                />
-              </div>
+            ) : page === "account" ? (
+              <AccountPage
+                onBack={() => {
+                  refreshSummary();
+                  setPage("swipe");
+                }}
+              />
             ) : null}
           </>
         )}
