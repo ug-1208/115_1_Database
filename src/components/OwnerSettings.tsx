@@ -9,6 +9,7 @@ import { REGIONS } from "../regions";
 type Field = "birthDay" | "region" | null;
 
 export function OwnerSettings() {
+  const [email, setEmail] = useState("");
   const [birthDay, setBirthDay] = useState("");
   const [region, setRegion] = useState("");
   const [editing, setEditing] = useState<Field>(null);
@@ -32,6 +33,8 @@ export function OwnerSettings() {
         }
         return;
       }
+
+      if (!cancelled) setEmail(userData.user.email ?? "");
 
       const { data, error } = await supabase
         .from("USER")
@@ -118,6 +121,11 @@ export function OwnerSettings() {
             <div className="ps-top">
               <div className="ps-avatar">👤</div>
               <span className="ps-name">飼主</span>
+            </div>
+
+            <div className="ps-row">
+              <div className="ps-row-label">登入帳號</div>
+              <div className="ps-row-value">{email || "未知"}</div>
             </div>
 
             <Row
