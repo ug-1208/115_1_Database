@@ -1,11 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
-import {
-  CAT_BREEDS,
-  DOG_BREEDS,
-  OTHER,
-  PERSONALITIES,
-} from "./Onboarding";
+import { CAT_BREEDS, DOG_BREEDS, OTHER } from "./Onboarding";
 import { Row } from "./SettingsRow";
 import "./Onboarding.css";
 import "./PetSettings.css";
@@ -18,23 +13,9 @@ type Field =
   | "gender"
   | "age"
   | "desexing"
-  | "traits"
   | null;
 
 const MAX_BIO = 150;
-
-// 建檔時個性標籤會寫成「個性：A、B」放在 Profile 第一行
-function parseProfile(profile: string | null) {
-  if (!profile) return { traits: [] as string[], bio: "" };
-  const lines = profile.split("\n");
-  if (lines[0].startsWith("個性：")) {
-    return {
-      traits: lines[0].slice(3).split("、").filter(Boolean),
-      bio: lines.slice(1).join("\n").trim(),
-    };
-  }
-  return { traits: [] as string[], bio: profile.trim() };
-}
 
 export function PetSettings() {
   // 寵物識別資料
@@ -46,7 +27,6 @@ export function PetSettings() {
   const [gender, setGender] = useState<Gender>("M");
   const [age, setAge] = useState("");
   const [desexing, setDesexing] = useState(false);
-  const [traits, setTraits] = useState<string[]>([]);
   const [bio, setBio] = useState("");
 
   // DOG / CAT 品種
@@ -119,7 +99,6 @@ export function PetSettings() {
 
         if (cancelled) return;
 
-        const parsed = parseProfile(pet.Profile);
         const list = petSpecies === "CAT" ? CAT_BREEDS : DOG_BREEDS;
 
         setPetId(pet.Pet_id);
@@ -128,8 +107,8 @@ export function PetSettings() {
         setGender(pet.Gender as Gender);
         setAge(pet.Age === null ? "" : String(pet.Age));
         setDesexing(Boolean(pet.Desexing));
-        setTraits(parsed.traits);
-        setBio(parsed.bio);
+        // 舊資料若有「個性：」那一行，會直接顯示在介紹中，可自行編輯
+        setBio((pet.Profile ?? "").trim());
         setOriginalBreed(petBreed);
         if (list.includes(petBreed)) {
           setBreedChoice(petBreed);
@@ -157,12 +136,6 @@ export function PetSettings() {
 
   function toggle(field: Exclude<Field, null>) {
     setEditing(editing === field ? null : field);
-  }
-
-  function toggleTrait(t: string) {
-    setTraits((prev) =>
-      prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]
-    );
   }
 
   // 一次儲存 PET 與品種
@@ -199,11 +172,6 @@ export function PetSettings() {
       return;
     }
 
-    const parts = [
-      traits.length ? `個性：${traits.join("、")}` : "",
-      bio.trim(),
-    ].filter(Boolean);
-
     setSaving(true);
 
     try {
@@ -213,7 +181,7 @@ export function PetSettings() {
           Name: name.trim(),
           Gender: gender,
           Age: ageValue,
-          Profile: parts.length ? parts.join("\n") : null,
+          Profile: bio.trim() || null,
           Desexing: desexing,
         })
         .eq("Pet_id", petId)
@@ -374,26 +342,6 @@ export function PetSettings() {
                 >
                   未結紮
                 </button>
-              </div>
-            </Row>
-
-            <Row
-              label="個性"
-              value={traits.length ? traits.join("、") : "未選擇"}
-              editing={editing === "traits"}
-              onToggle={() => toggle("traits")}
-            >
-              <div className="ob-chips">
-                {PERSONALITIES.map((t) => (
-                  <button
-                    type="button"
-                    key={t}
-                    className={`ob-chip ${traits.includes(t) ? "active" : ""}`}
-                    onClick={() => toggleTrait(t)}
-                  >
-                    {t}
-                  </button>
-                ))}
               </div>
             </Row>
           </section>

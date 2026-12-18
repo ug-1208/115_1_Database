@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import type { ChangeEvent } from "react";
+import { useState } from "react";
 import { supabase } from "../supabaseClient";
 import "./Onboarding.css";
 
@@ -20,14 +19,7 @@ type StepId =
   | "about"
   | "location";
 
-const REGIONS = [
-  "台北市",
-  "新北市",
-  "桃園市",
-  "台中市",
-  "台南市",
-  "高雄市",
-];
+import { REGIONS } from "../regions";
 
 export const DOG_BREEDS = [
   "米克斯", "柴犬", "黃金獵犬", "拉布拉多", "貴賓", "博美",
@@ -39,23 +31,7 @@ export const CAT_BREEDS = [
 ];
 export const OTHER = "其他";
 
-export const PERSONALITIES = [
-  "活潑好動",
-  "黏人",
-  "溫馴",
-  "怕生",
-  "愛撒嬌",
-  "社交達人",
-  "愛吃鬼",
-  "愛玩球",
-  "安靜",
-  "調皮搗蛋",
-];
-
-const MAX_PHOTOS = 5;
 const MAX_BIO = 150;
-
-type Photo = { id: string; url: string };
 
 export function Onboarding({ includeOwner, onDone }: OnboardingProps) {
   const steps: StepId[] = includeOwner
@@ -71,10 +47,7 @@ export function Onboarding({ includeOwner, onDone }: OnboardingProps) {
   const [desexing, setDesexing] = useState(false);
   const [breedChoice, setBreedChoice] = useState("");
   const [customBreed, setCustomBreed] = useState("");
-  const [personalities, setPersonalities] = useState<string[]>([]);
   const [bio, setBio] = useState("");
-  // 照片目前只在本機預覽，資料庫尚無照片欄位／Storage
-  const [photos, setPhotos] = useState<Photo[]>([]);
 
   // 飼主（最後一步才填）
   const [birthDay, setBirthDay] = useState("");
@@ -82,14 +55,6 @@ export function Onboarding({ includeOwner, onDone }: OnboardingProps) {
 
   const [saving, setSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-
-  const photosRef = useRef<Photo[]>([]);
-  photosRef.current = photos;
-  useEffect(() => {
-    return () => {
-      photosRef.current.forEach((p) => URL.revokeObjectURL(p.url));
-    };
-  }, []);
 
   const step = steps[stepIndex];
   const canGoBack = stepIndex > 0;
@@ -146,18 +111,12 @@ export function Onboarding({ includeOwner, onDone }: OnboardingProps) {
   }
 
   async function createPet() {
-    // 資料庫只有 Profile 一個文字欄位，個性標籤併入自我介紹
-    const parts = [
-      personalities.length ? `個性：${personalities.join("、")}` : "",
-      bio.trim(),
-    ].filter(Boolean);
-
     const { error } = await supabase.rpc("create_pet", {
       p_species: species,
       p_name: name.trim(),
       p_gender: gender,
       p_age: age === "" ? null : Number(age),
-      p_profile: parts.length ? parts.join("\n") : null,
+      p_profile: bio.trim() || null,
       p_desexing: desexing,
       p_breed: breed,
     });
@@ -200,34 +159,6 @@ export function Onboarding({ includeOwner, onDone }: OnboardingProps) {
     setSpecies(next);
     setBreedChoice("");
     setCustomBreed("");
-  }
-
-  function toggleTrait(trait: string) {
-    setPersonalities((prev) =>
-      prev.includes(trait)
-        ? prev.filter((t) => t !== trait)
-        : [...prev, trait]
-    );
-  }
-
-  function handlePhotos(e: ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files ?? []);
-    e.target.value = "";
-    const room = MAX_PHOTOS - photos.length;
-    const added = files
-      .filter((f) => f.type.startsWith("image/"))
-      .slice(0, room)
-      .map((f) => ({
-        id: `${f.name}-${f.lastModified}-${Math.random()}`,
-        url: URL.createObjectURL(f),
-      }));
-    setPhotos([...photos, ...added]);
-  }
-
-  function removePhoto(id: string) {
-    const target = photos.find((p) => p.id === id);
-    if (target) URL.revokeObjectURL(target.url);
-    setPhotos(photos.filter((p) => p.id !== id));
   }
 
   function renderStep() {
@@ -365,54 +296,6 @@ export function Onboarding({ includeOwner, onDone }: OnboardingProps) {
         return (
           <>
             <h2 className="ob-title">About {petName}</h2>
-
-            <label className="ob-label">
-              Upload Your Pet Recent Photos
-            </label>
-            <p className="ob-hint">
-              Up to {MAX_PHOTOS} lovely photos can be uploaded.
-            </p>
-            <div className="ob-photos">
-              {photos.map((p) => (
-                <div className="ob-photo" key={p.id}>
-                  <img src={p.url} alt="pet" />
-                  <button
-                    type="button"
-                    className="ob-photo-remove"
-                    aria-label="移除照片"
-                    onClick={() => removePhoto(p.id)}
-                  >
-                    ✕
-                  </button>
-                </div>
-              ))}
-              {photos.length < MAX_PHOTOS && (
-                <label className="ob-photo ob-photo-add">
-                  <span>＋</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    hidden
-                    onChange={handlePhotos}
-                  />
-                </label>
-              )}
-            </div>
-
-            <label className="ob-label">個性</label>
-            <div className="ob-chips">
-              {PERSONALITIES.map((t) => (
-                <button
-                  type="button"
-                  key={t}
-                  className={`ob-chip ${personalities.includes(t) ? "active" : ""}`}
-                  onClick={() => toggleTrait(t)}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
 
             <label className="ob-label" htmlFor="ob-bio">
               自我介紹
