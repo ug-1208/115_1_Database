@@ -4,14 +4,7 @@ import { Row } from "./SettingsRow";
 import "./Onboarding.css";
 import "./PetSettings.css";
 
-const REGIONS = [
-  "台北市",
-  "新北市",
-  "桃園市",
-  "台中市",
-  "台南市",
-  "高雄市",
-];
+import { REGIONS } from "../regions";
 
 type Field = "birthDay" | "region" | null;
 

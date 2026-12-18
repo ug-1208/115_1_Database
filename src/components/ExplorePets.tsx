@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
+import { REGIONS } from "../regions";
 
 // 對應 explore_pets RPC 的回傳欄位
 type ExplorePet = {
@@ -146,12 +147,11 @@ export function ExplorePets({
             onChange={(e) => setRegion(e.target.value)}
           >
             <option value="">全部地區</option>
-            <option value="台北市">台北市</option>
-            <option value="新北市">新北市</option>
-            <option value="桃園市">桃園市</option>
-            <option value="台中市">台中市</option>
-            <option value="台南市">台南市</option>
-            <option value="高雄市">高雄市</option>
+            {REGIONS.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
           </select>
         </div>
 
