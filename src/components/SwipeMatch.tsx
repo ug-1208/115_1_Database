@@ -56,6 +56,10 @@ function parseProfile(profile: string | null) {
 }
 
 import { REGIONS } from "../regions";
+import { CAT_BREEDS, DOG_BREEDS } from "./Onboarding";
+
+// 狗貓品種合併去重（後端已強制同物種，所以不會出現不同物種的結果）
+const BREED_OPTIONS = Array.from(new Set([...DOG_BREEDS, ...CAT_BREEDS]));
 
 export function SwipeMatch({
   myPetId,
@@ -357,14 +361,19 @@ export function SwipeMatch({
             </div>
 
             <div className="filter-field">
-              <label htmlFor="swipeBreed">品種關鍵字</label>
-              <input
+              <label htmlFor="swipeBreed">品種</label>
+              <select
                 id="swipeBreed"
-                type="text"
-                placeholder="如：柴犬、英短"
                 value={breed}
                 onChange={(e) => setBreed(e.target.value)}
-              />
+              >
+                <option value="">不限</option>
+                {BREED_OPTIONS.map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
