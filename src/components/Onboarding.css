@@ -280,8 +280,25 @@
 }
 
 .ob-auth-msg {
-  margin: 12px 0 0;
-  color: var(--ob-dark);
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ob-auth-msg.error {
+  background: #fdf0ee;
+  border: 1px solid #f1cfc9;
+  color: #b3473a;
+}
+
+.ob-auth-msg.success {
+  background: #eef7f1;
+  border: 1px solid #cfe6d7;
+  color: #2f7a4d;
 }
 
 .ob-logout {
