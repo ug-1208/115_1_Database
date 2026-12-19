@@ -14,7 +14,7 @@
 | 成員 | 主要負責工作 |
 |---|---|
 | A | 補齊設計文件、W9 學習單、協助準備測試案例、執行整合測試、彙整開發期間紀錄 |
-| B | Supabase 建表與基本約束、測試資料、飼主／寵物資料、地區探索查詢、資料操作與相關 RLS |
+| B | Supabase 建表與基本約束、測試資料、飼主／寵物資料、資料操作與相關 RLS |
 | C | 本機前端、註冊／登入畫面、Supabase 串接與錯誤處理、撰寫 `CLAUDE.md` |
 | D | 配對、聊天室、訊息查詢、資料操作、跨表函式與相關 RLS，以及與 C 確認登入身分的使用方式 |
 
@@ -24,7 +24,6 @@
 |---|---|
 | Supabase 資料庫建置與基本約束 | ✅ 已完成 |
 | 飼主／寵物資料管理 | ✅ 已完成 |
-| 寵物探索及條件篩選 | ✅ 已完成 |
 | 基本資料 RLS 測試 | ✅ 已完成 |
 | React 基礎前端與 Supabase 串接 | ✅ 初步完成 |
 | 配對、聊天功能前端（含跨表 RPC、RLS 與全站 RWD） | ✅ 已完成 |
@@ -85,7 +84,6 @@ npm run build
     │   ├── OwnerSettings.tsx
     │   ├── PetProfile.tsx
     │   ├── PetSettings.tsx
-    │   ├── ExplorePets.tsx
     │   ├── SwipeMatch.tsx
     │   ├── MatchCenter.tsx
     │   └── ChatCenter.tsx
@@ -105,8 +103,7 @@ npm run build
 
 ## 功能整合注意事項
 
-- **B → C：** 飼主、寵物與探索功能已提供 React 元件及 Supabase API，可供前端整合。
-- **B → D：** `ExplorePets.tsx` 可取得其他寵物的 `pet_id`，供配對功能使用。
+- **B → C：** 飼主與寵物功能已提供 React 元件及 Supabase API，可供前端整合。
 - **C → D：** 配對與聊天功能應使用現有 Supabase Auth 登入身分。
 - **D → 全組：** 配對、聊天室、訊息查詢跨表 RPC 與 RLS 腳本位於 `sql/d_match_chat_rls_rpc.sql`，開發細節與整合測試案例請見 `docs/D_配對與聊天室開發紀錄.md`。
 - **A → 全組：** 協助整理功能測試結果與專案開發紀錄。

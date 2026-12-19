@@ -5,7 +5,6 @@ import { Auth } from "./components/Auth";
 import { OwnerProfile } from "./components/OwnerProfile";
 import { PetProfile } from "./components/PetProfile";
 import { AccountPage } from "./components/AccountPage";
-import { ExplorePets } from "./components/ExplorePets";
 import { SwipeMatch } from "./components/SwipeMatch";
 import { MatchCenter } from "./components/MatchCenter";
 import { ChatCenter } from "./components/ChatCenter";
@@ -14,7 +13,6 @@ type Page =
   | "owner"
   | "pet"
   | "swipe"
-  | "explore"
   | "matches"
   | "chats"
   | "account";
@@ -197,15 +195,6 @@ function App() {
 
                 <button
                   type="button"
-                  className={`nav-tab ${page === "explore" ? "active" : ""}`}
-                  onClick={() => setPage("explore")}
-                >
-                  <span className="nav-icon">🔍</span>
-                  <span className="nav-label">探索</span>
-                </button>
-
-                <button
-                  type="button"
                   className={`nav-tab ${page === "matches" ? "active" : ""}`}
                   onClick={() => {
                     setPage("matches");
@@ -231,11 +220,6 @@ function App() {
                 >
                   <span className="nav-icon">💬</span>
                   <span className="nav-label">聊天</span>
-                  {petSummary && petSummary.chat_count > 0 && (
-                    <span className="nav-badge subtle">
-                      {petSummary.chat_count}
-                    </span>
-                  )}
                 </button>
 
                 <button
@@ -255,13 +239,6 @@ function App() {
                 onOpenChat={handleOpenChat}
                 onMatchChanged={refreshSummary}
               />
-            ) : page === "explore" ? (
-              <div className="explore-page-wrapper">
-                <ExplorePets
-                  onOpenChat={handleOpenChat}
-                  onMatchChanged={refreshSummary}
-                />
-              </div>
             ) : page === "matches" ? (
               <MatchCenter
                 onOpenChat={handleOpenChat}

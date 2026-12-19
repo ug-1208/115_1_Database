@@ -19,7 +19,7 @@
   - `Message_Sender_Participant`（複合外鍵）：強制 `MESSAGE("Chat_id", "Sender_id")` 必須存在於 `PARTICIPATE("Chat_id", "Pet_id")`。
 - **為什麼採用 `SECURITY DEFINER` 跨表 RPC 函式？**
   - 由於組員 B 在 `USER`、`PET`、`DOG`、`CAT` 設定的 RLS 為 `*_Select_Own`（僅允許查詢自己的資料），若前端直接對 `MATCH` 寫入或直接跨表查詢配對對象／聊天對象的名稱、品種與地區，會被 `PET`/`DOG`/`CAT` 的 RLS 阻擋。
-  - 因此比照組員 B 的 `create_user_profile`、`create_pet`、`explore_pets` 架構，將配對與聊天的跨表讀寫封裝為 `SECURITY DEFINER`（搭配 `SET search_path TO ''` 與嚴謹身分檢查）的 RPC 函式，並撤銷 `PUBLIC` 與 `anon` 執行權限，僅開放已登入的 `authenticated` 角色呼叫。
+  - 因此比照組員 B 的 `create_user_profile`、`create_pet` 架構，將配對與聊天的跨表讀寫封裝為 `SECURITY DEFINER`（搭配 `SET search_path TO ''` 與嚴謹身分檢查）的 RPC 函式，並撤銷 `PUBLIC` 與 `anon` 執行權限，僅開放已登入的 `authenticated` 角色呼叫。
 
 ---
 
@@ -58,15 +58,14 @@
 | `src/components/SwipeMatch.tsx` | 新增 | **探探風滑卡配對頁**：支援按鈕、鍵盤 `←` / `→` 與手機手指觸控左右滑卡；左滑略過紀錄於 `localStorage` 不重複瀏覽（可一鍵重設）；支援縣市／性別／結紮／品種篩選；雙向配對成功彈出慶祝視窗並一鍵跳轉聊天室 |
 | `src/components/MatchCenter.tsx` | 新增 | **配對通知與紀錄頁**：分頁檢視「💓 誰喜歡我（可按接受／婉拒）」、「✨ 配對成功（一鍵進聊天室）」、「⏳ 已送出／歷史」 |
 | `src/components/ChatCenter.tsx` | 新增 | **專屬即時聊天室**：左側聊天室清單＋最新訊息預覽，右側氣泡對話視窗；內建 Supabase Realtime 訂閱＋3.5 秒定時同步雙重保險；手機版自動切換為「列表 ⇄ 對話視窗」單欄視圖 |
-| `src/components/ExplorePets.tsx` | 擴充整合 | 完整保留組員 B 原有篩選與查詢邏輯，於每張寵物卡片底部接上「❤️ 送出喜歡配對」按鈕 |
-| `src/App.tsx` | 整合導覽 | 整合五個主功能分頁（滑卡、探索、配對通知紅點、聊天室、設定切換），保留組員 C/B 的登入與首次建檔導流 |
-| `src/App.css` & `index.html` | UI 美化 + RWD | 統一全站視覺風格（不改動組員 B/C 表單元件程式碼即可美化登入頁、飼主／寵物建檔與設定表單、探索篩選列）；實作電腦／平板／手機三段 RWD（手機版自動切換為固定底部 App 導覽列） |
+| `src/App.tsx` | 整合導覽 | 整合四個主功能分頁（滑卡、配對通知紅點、聊天室、設定切換），保留組員 C/B 的登入與首次建檔導流 |
+| `src/App.css` & `index.html` | UI 美化 + RWD | 統一全站視覺風格（不改動組員 B/C 表單元件程式碼即可美化登入頁、飼主／寵物建檔與設定表單）；實作電腦／平板／手機三段 RWD（手機版自動切換為固定底部 App 導覽列） |
 
 ---
 
 ## 四、建議整合測試案例（供組員 A 測試與寫入報告）
 
-1. **物種隔離測試**：登入養「狗」帳號 A 與養「貓」帳號 C → 在滑卡與探索頁面確認雙方不會看見彼此；若嘗試透過 API 將狗與貓配對，資料庫 `Check_Match_Species` 會拒絕。
+1. **物種隔離測試**：登入養「狗」帳號 A 與養「貓」帳號 C → 在滑卡頁面確認雙方不會看見彼此；若嘗試透過 API 將狗與貓配對，資料庫 `Check_Match_Species` 會拒絕。
 2. **單向喜歡與通知接受流程**：
    - 帳號 A（狗）對帳號 B（狗）右滑按「❤️ 喜歡」→ `MATCH` 新增一筆 `status = 'pending'`。
    - 帳號 B 上方導覽列「💌 配對」出現紅點 `1` → 點擊「❤️ 接受配對」→ `MATCH` 轉為 `'accepted'`，自動產生 `CHAT` 與兩筆 `PARTICIPATE` 紀錄。
