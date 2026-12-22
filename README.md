@@ -116,13 +116,7 @@ npm run build
 4. 修改 `App.tsx`、Supabase 資料表、RPC 或 RLS 前，請先和相關負責人確認。
 5. 完成功能後執行 `npm run build`，並透過 Pull Request 合併。
 6. 不要將 `.env`、`.env.local` 或 Supabase 私密金鑰上傳 GitHub。
-
-## 功能整合注意事項
-
-- **資料庫（何翌暄）→ 前端（曾柔綺）：** 飼主與寵物建檔請透過 `create_user_profile`、`create_pet` RPC；USER／PET／DOG／CAT 不開放前端直接 INSERT、DELETE，UPDATE 僅開放指定欄位。
-- **前端（曾柔綺）→ 配對聊天（黃品恩）：** 配對與聊天功能統一使用 Supabase Auth 登入身分（`auth.uid()`）。
-- **配對聊天（黃品恩）→ 全組：** 配對、聊天室、訊息查詢跨表 RPC 與 RLS 腳本位於 `sql/d_match_chat_rls_rpc.sql`，開發細節與整合測試案例請見 `docs/D_配對與聊天室開發紀錄.md`。
-- **文件與測試（陳珮勻）：** 彙整功能測試結果與專案開發紀錄；SQL 功能與前端配合方式請見 `docs/SQL功能與前端配合說明.md`。
+與測試（陳珮勻）：** 彙整功能測試結果與專案開發紀錄；SQL 功能與前端配合方式請見 `docs/SQL功能與前端配合說明.md`。
 
 ---
 
