@@ -56,10 +56,6 @@ function parseProfile(profile: string | null) {
 }
 
 import { REGIONS } from "../regions";
-import { CAT_BREEDS, DOG_BREEDS } from "./Onboarding";
-
-// 狗貓品種合併去重（後端已強制同物種，所以不會出現不同物種的結果）
-const BREED_OPTIONS = Array.from(new Set([...DOG_BREEDS, ...CAT_BREEDS]));
 
 export function SwipeMatch({
   myPetId,
@@ -77,7 +73,6 @@ export function SwipeMatch({
   const [gender, setGender] = useState("");
   const [region, setRegion] = useState("");
   const [desexing, setDesexing] = useState("");
-  const [breed, setBreed] = useState("");
   const [includeRejected, setIncludeRejected] = useState(false);
 
   // 手機觸控滑動座標
@@ -121,7 +116,6 @@ export function SwipeMatch({
       p_gender: gender || null,
       p_region: region || null,
       p_desexing: desexing === "" ? null : desexing === "true",
-      p_breed: breed.trim() || null,
       p_include_rejected: includeRejected,
     });
 
@@ -137,7 +131,7 @@ export function SwipeMatch({
     }
 
     setLoading(false);
-  }, [gender, region, desexing, breed, includeRejected]);
+  }, [gender, region, desexing, includeRejected]);
 
   useEffect(() => {
     loadCandidates();
@@ -155,7 +149,6 @@ export function SwipeMatch({
     (gender ? 1 : 0) +
     (region ? 1 : 0) +
     (desexing ? 1 : 0) +
-    (breed.trim() ? 1 : 0) +
     (includeRejected ? 1 : 0);
 
   const showToast = (msg: string) => {
@@ -359,22 +352,6 @@ export function SwipeMatch({
                 <option value="false">未結紮</option>
               </select>
             </div>
-
-            <div className="filter-field">
-              <label htmlFor="swipeBreed">品種</label>
-              <select
-                id="swipeBreed"
-                value={breed}
-                onChange={(e) => setBreed(e.target.value)}
-              >
-                <option value="">不限</option>
-                {BREED_OPTIONS.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </select>
-            </div>
           </div>
 
           <div className="filter-footer">
@@ -394,7 +371,6 @@ export function SwipeMatch({
                 setGender("");
                 setRegion("");
                 setDesexing("");
-                setBreed("");
                 setIncludeRejected(false);
               }}
             >
