@@ -13,24 +13,26 @@
 
 | 成員 | 主要負責工作 |
 |---|---|
-| A | 補齊設計文件、W9 學習單、協助準備測試案例、執行整合測試、彙整開發期間紀錄 |
-| B | Supabase 建表與基本約束、測試資料、飼主／寵物資料、資料操作與相關 RLS |
-| C | 本機前端、註冊／登入畫面、Supabase 串接與錯誤處理、撰寫 `CLAUDE.md` |
-| D | 配對、聊天室、訊息查詢、資料操作、跨表函式與相關 RLS，以及與 C 確認登入身分的使用方式 |
+| 陳珮勻 | 整理需求分析與設計文件<br>彙整 ER Diagram 與 Relational Schema<br>規劃測試案例並執行整合測試<br>彙整開發紀錄與期末文件 |
+| 曾柔綺 | 建立 React／Vite／TypeScript 前端<br>設計註冊與登入介面<br>整合 Supabase Auth 並管理登入狀態<br>串接資料庫功能與前端頁面<br>處理表單驗證與錯誤訊息 |
+| 何翌暄 | 建立資料庫及資料表關聯與限制<br>建立測試資料與飼主、寵物管理功能<br>實作寵物探索與條件篩選功能<br>設計資料庫索引與存取權限<br>撰寫資料庫函式並進行功能測試 |
+| 黃品恩 | 建立配對邀請與接受、拒絕功能<br>實作配對紀錄與聊天室管理<br>建立訊息發送與查看功能<br>設計配對及聊天相關資料庫函式<br>設定相關資料存取權限並進行測試 |
 
 ## 目前開發進度
 
 | 項目 | 狀態 |
 |---|---|
-| Supabase 資料庫建置與基本約束 | ✅ 已完成 |
-| 飼主／寵物資料管理 | ✅ 已完成 |
-| 基本資料 RLS 測試 | ✅ 已完成 |
-| React 基礎前端與 Supabase 串接 | ✅ 初步完成 |
-| 配對、聊天功能前端（含跨表 RPC、RLS 與全站 RWD） | ✅ 已完成 |
+| 資料表、關聯與約束（文字長度、CHECK、Trigger） | ✅ 已完成 |
+| 飼主／寵物資料管理（建檔 RPC、欄位層級 UPDATE 權限） | ✅ 已完成 |
+| 資料庫索引與存取權限（RLS、最小權限） | ✅ 已完成 |
+| React 前端、註冊／登入與 Supabase Auth 串接 | ✅ 已完成 |
+| 寵物探索與條件篩選（滑卡配對） | ✅ 已完成 |
+| 配對邀請、接受／拒絕、配對紀錄 | ✅ 已完成 |
+| 聊天室管理與訊息發送／查看（含 Realtime） | ✅ 已完成 |
 | UI 整合及系統測試 | 🚧 進行中 |
-| 設計文件與學習單 | 🚧 持續整理 |
+| 設計文件、ER Diagram 與期末文件 | 🚧 持續整理 |
 
-> 目前已完成的 React 功能可作為後續整合基礎，實際開發進度以各成員更新為準。
+> 實際開發進度以各成員更新為準。
 
 ## 開發環境
 
@@ -74,21 +76,35 @@ npm run build
 
 ```text
 ├── docs/
-│   └── D_配對與聊天室開發紀錄.md
-├── sql/
-│   └── d_match_chat_rls_rpc.sql
+│   ├── D_配對與聊天室開發紀錄.md
+│   └── SQL功能與前端配合說明.md
+├── sql/                         # 建議依編號順序執行
+│   ├── 01 文字長度.sql
+│   ├── 02 CONSTRAINT_CHECK.sql
+│   ├── 03 RPC.sql               # create_user_profile、create_pet
+│   ├── 04 FUNCTION.sql
+│   ├── 05 TRIGGER.sql
+│   ├── 06 RLS_POLICY.sql
+│   ├── 07 權限.sql
+│   ├── 08 INDEX.sql
+│   └── d_match_chat_rls_rpc.sql # 配對、聊天室、訊息的 RPC 與 RLS
 └── src/
     ├── components/
     │   ├── Auth.tsx
+    │   ├── Onboarding.tsx
+    │   ├── AccountPage.tsx
     │   ├── OwnerProfile.tsx
     │   ├── OwnerSettings.tsx
     │   ├── PetProfile.tsx
     │   ├── PetSettings.tsx
+    │   ├── SettingsRow.tsx
     │   ├── SwipeMatch.tsx
     │   ├── MatchCenter.tsx
     │   └── ChatCenter.tsx
     ├── App.tsx
     ├── App.css
+    ├── main.tsx
+    ├── regions.ts
     └── supabaseClient.ts
 ```
 
@@ -103,10 +119,10 @@ npm run build
 
 ## 功能整合注意事項
 
-- **B → C：** 飼主與寵物功能已提供 React 元件及 Supabase API，可供前端整合。
-- **C → D：** 配對與聊天功能應使用現有 Supabase Auth 登入身分。
-- **D → 全組：** 配對、聊天室、訊息查詢跨表 RPC 與 RLS 腳本位於 `sql/d_match_chat_rls_rpc.sql`，開發細節與整合測試案例請見 `docs/D_配對與聊天室開發紀錄.md`。
-- **A → 全組：** 協助整理功能測試結果與專案開發紀錄。
+- **資料庫（何翌暄）→ 前端（曾柔綺）：** 飼主與寵物建檔請透過 `create_user_profile`、`create_pet` RPC；USER／PET／DOG／CAT 不開放前端直接 INSERT、DELETE，UPDATE 僅開放指定欄位。
+- **前端（曾柔綺）→ 配對聊天（黃品恩）：** 配對與聊天功能統一使用 Supabase Auth 登入身分（`auth.uid()`）。
+- **配對聊天（黃品恩）→ 全組：** 配對、聊天室、訊息查詢跨表 RPC 與 RLS 腳本位於 `sql/d_match_chat_rls_rpc.sql`，開發細節與整合測試案例請見 `docs/D_配對與聊天室開發紀錄.md`。
+- **文件與測試（陳珮勻）：** 彙整功能測試結果與專案開發紀錄；SQL 功能與前端配合方式請見 `docs/SQL功能與前端配合說明.md`。
 
 ---
 
