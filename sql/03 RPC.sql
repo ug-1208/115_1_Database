@@ -91,7 +91,9 @@ TO authenticated;
 
 COMMIT;
 
--- 新增寵物資料
+-- ==================================
+--          新增寵物資料
+-- ==================================
 BEGIN;
 
 CREATE OR REPLACE FUNCTION public.create_pet(
