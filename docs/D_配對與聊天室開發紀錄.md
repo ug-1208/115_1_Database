@@ -25,7 +25,9 @@
 
 ## 二、資料庫實作清單（`sql/d_match_chat_rls_rpc.sql`）
 
-### 1. Row-Level Security (RLS) 政策
+### 1. 資料表權限與 Row-Level Security (RLS) 政策
+- **表層級權限（最小權限原則）**：對 `MATCH`、`CHAT`、`PARTICIPATE`、`MESSAGE` 四張表撤銷 `PUBLIC`、`anon`、`authenticated` 的直接 `UPDATE` 與 `DELETE` 權限（配對狀態更新統一經由 `SECURITY DEFINER` RPC 驗證商業邏輯，不開放前端直接修改或刪除紀錄）。
+
 | 資料表 | Policy 名稱 | 操作 | 規則說明 |
 |---|---|---|---|
 | `MATCH` | `Match_Select_Own` | `SELECT` | 僅允許查詢自己寵物為 `Sender_pet_id` 或 `Receiver_pet_id` 的配對紀錄（新增與更新統一經由下方 RPC 驗證商業邏輯） |
