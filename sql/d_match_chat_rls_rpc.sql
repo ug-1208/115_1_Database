@@ -21,6 +21,15 @@ ALTER TABLE public."CHAT" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."PARTICIPATE" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."MESSAGE" ENABLE ROW LEVEL SECURITY;
 
+-- 撤銷一般使用者與訪客對四張負責表的直接 UPDATE、DELETE 權限（落實最小權限原則，修改統一經由 RPC）
+REVOKE UPDATE, DELETE
+ON TABLE
+    public."MATCH",
+    public."CHAT",
+    public."PARTICIPATE",
+    public."MESSAGE"
+FROM PUBLIC, anon, authenticated;
+
 -- ============================================================================
 -- 一、RLS 輔助函式（避免 PARTICIPATE 自我查詢造成無限遞迴）
 -- ============================================================================
